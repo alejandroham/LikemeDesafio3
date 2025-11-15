@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import LikeMeForm from "./components/LikeMeForm";
+import LikeMeForm from "./components/LikeForm";
 import Posts from "./components/Posts";
 import "./App.css";
 
@@ -21,29 +21,29 @@ const App = () => {
     getPosts();
   }, []);
 
-  // 🔹 Agregar nuevo post
-  const addForm = async (titulo, img, descripcion) => {
-    try {
-      const res = await fetch("http://localhost:5000/posts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          titulo,
-          img,
-          descripcion,
-        }),
-      });
+  //Agregar nuevo post
+ const addForm = async (titulo, img, descripcion) => {
+  try {
+    const res = await fetch("http://localhost:5000/posts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ titulo, img, descripcion }),
+    });
 
-      const data = await res.json();
-      console.log("✅ Post creado:", data);
-    } catch (error) {
-      console.error("❌ Error al crear post:", error);
-    }
-  };
+    const data = await res.json();
+    console.log("✅ Post creado:", data);
 
-  // 🔹 Eliminar post
+    // 🔄 **AQUÍ está la magia: refrescar la pantalla**
+    await getPosts();
+
+  } catch (error) {
+    console.error("❌ Error al crear post:", error);
+  }
+};
+
+  //Eliminar post
   const deletePost = async (id) => {
     try {
       await fetch(`http://localhost:5000/posts/${id}`, { method: "DELETE" });

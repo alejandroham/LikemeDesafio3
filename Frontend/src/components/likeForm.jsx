@@ -1,13 +1,14 @@
-import React, { useState } from "react";
-import Posts from "./Posts";
+import { useState } from "react";
 
-const LikeMeForm = ({ addForm }) => {
-  // 🔹 Declaramos un estado por cada input
+
+// eslint-disable-next-line react/prop-types
+const LikeMeForm = ({ addForm }) => {  
+  // Declaramos un estado por cada input
   const [titulo, setTitulo] = useState("");
   const [img, setImg] = useState("");
   const [comentarios, setComentarios] = useState("");
 
-  // 🔹 Manejo del submit
+  // Manejo del submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 

@@ -44,6 +44,8 @@ const updateLike = async (id) => {
     return rows[0];
 };
 
+
+
 // Exportar las funciones del modelo
 export const LikemeModel = {
   findAll,
@@ -51,3 +53,4 @@ export const LikemeModel = {
   remove,
   updateLike,
 };
+
